@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mada ya Uhariri | Gazeti Letu</title>
+    <!-- Google Fonts: font za kisasa na za kusoma -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #eef2f5;
+            font-family: 'Inter', sans-serif;
+            color: #1e2a3e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        /* container kuu la gazeti */
+        .newspaper-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header ya juu (masthead) */
+        .masthead {
+            background: #0a1c2f;
+            color: white;
+            padding: 1.8rem 2rem 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #e2b13b;
+        }
+
+        .newspaper-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            font-family: 'Merriweather', serif;
+            margin-bottom: 0.25rem;
+        }
+
+        .newspaper-name span {
+            color: #e2b13b;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            color: #cddcec;
+            border-top: 1px solid #2c4c6e;
+            display: inline-block;
+            padding-top: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        /* bar ya taarifa */
+        .issue-info {
+            background: #f8fafc;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .date, .edition {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .date i, .edition i {
+            color: #e2b13b;
+        }
+
+        /* mwili wa uhariri (editorial layout) */
+        .editorial-main {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* mada kuu na kichwa cha uhariri */
+        .editorial-headline {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: #e2b13b20;
+            color: #b47c2e;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .editorial-headline h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0a1c2f;
+            margin-bottom: 1rem;
+        }
+
+        .editorial-headline .subhead {
+            font-size: 1.2rem;
+            color: #2d4a6e;
+            font-weight: 400;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .author-info {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+            color: #4a627a;
+            flex-wrap: wrap;
+        }
+
+        /* grid ya maudhui (picha + maandishi) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        /* upande wa picha/ multimedia */
+        .editorial-visual {
+            background: #f1f5f9;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .img-placeholder {
+            background: linear-gradient(135deg, #1e2f3f 0%, #2b4b6e 100%);
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .img-placeholder i {
+            opacity: 0.8;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .visual-caption {
+            padding: 1rem 1.2rem;
+            background: white;
+            font-size: 0.8rem;
+            color: #3b5a7c;
+            border-top: 1px solid #e2edf7;
+            font-style: italic;
+        }
+
+        /* sehemu ya makala ya uhariri */
+        .editorial-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #0e2a3b;
+            border-left: 5px solid #e2b13b;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .editorial-text p {
+            font-size: 1rem;
+            color: #1f3a4b;
+            margin-bottom: 0.5rem;
+            text-align: justify;
+        }
+
+        .highlight-quote {
+            background: #fef7e0;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 0.8rem 0;
+            font-weight: 500;
+            font-style: normal;
+            border-left: 4px solid #e2b13b;
+            font-family: 'Merriweather', serif;
+            font-size: 0.95rem;
+        }
+
+        .quote-icon {
+            color: #e2b13b;
+            margin-right: 6px;
+        }
+
+        /* sehemu ya maoni ya wahariri (kadi) */
+        .editor-notes {
+            background: #f9fbfd;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0 1.5rem;
+            border: 1px solid #e9f0f5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .editor-notes h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            color: #0f2b3b;
+        }
+
+        .editor-notes h3 i {
+            color: #e2b13b;
+        }
+
+        .editor-signature {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            border-top: 1px dashed #cddfe7;
+            padding-top: 1rem;
+        }
+
+        /* footer ya gazeti */
+        .footer-note {
+            background: #0a1c2f;
+            color: #bfd7f0;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: #bfd7f0;
+            margin: 0 6px;
+            transition: color 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #e2b13b;
+        }
+
+        /* vifaa vya kukabiliana na simu */
+        @media (max-width: 780px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .editorial-headline h1 {
+                font-size: 2rem;
+            }
+            .masthead {
+                padding: 1.2rem;
+            }
+            .newspaper-name {
+                font-size: 2rem;
+            }
+            .editorial-main {
+                padding: 1.5rem;
+            }
+            .issue-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+            .editorial-headline h1 {
+                font-size: 1.7rem;
+            }
+            .lead {
+                font-size: 1rem;
+            }
+        }
+
+        /* mambo ya uchapishaji / uhariri - button ya kudhania */
+        .editorial-tools {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            gap: 12px;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbdde9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c5a7a;
+            cursor: default;
+            transition: 0.1s;
+        }
+        .btn-outline i {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <!-- Header: jina la gazeti -->
+    <div class="masthead">
+        <div class="newspaper-name"><span>SAUTI</span> YA WATANZANIA</div>
+        <div class="tagline">• UHURU • HAKI • MAENDELEO •</div>
+    </div>
+
+    <!-- Taarifa za toleo na tarehe -->
+    <div class="issue-info">
+        <div class="date"><i class="far fa-calendar-alt"></i> Ijumaa, Aprili 10, 2026</div>
+        <div class="edition"><i class="fas fa-newspaper"></i> Toleo Maalum la Uhariri | Namba 047</div>
+        <div class="edition"><i class="fas fa-pen-fancy"></i> Mhariri Mkuu: Fatma Juma</div>
+    </div>
+
+    <!-- MAUDHUI KUU YA UHARIRI -->
+    <div class="editorial-main">
+        <div class="editorial-headline">
+            <div class="section-label"><i class="fas fa-feather-alt"></i> MADA YA UHARIRI</div>
+            <h1>Vijana na Nguvu ya Mabadiliko: Mustakabali wetu, Sisi wenyewe</h1>
+            <div class="subhead">Tunahitaji uongozi shupavu na fursa za kweli kwa kizazi kipya — wazo la uhariri la leo</div>
+            <div class="author-info">
+                <span><i class="fas fa-user-edit"></i> Kwa niaba ya Bodi ya Wahariri</span>
+                <span><i class="fas fa-clock"></i> Dakika 5 za kusoma</span>
+            </div>
+        </div>
+
+        <!-- Grid ya picha na maudhui makuu -->
+        <div class="content-grid">
+            <div class="editorial-visual">
+                <div class="img-placeholder">
+                    <i class="fas fa-users fa-4x"></i>
+                </div>
+                <div class="visual-caption">
+                    <i class="fas fa-camera"></i> Picha ya mjadala wa vijana na wadau mbalimbali, jijini Dar es Salaam. Wito wa uwekezaji katika elimu na ujasiriamali.
+                </div>
+            </div>
+            <div class="editorial-text">
+                <div class="lead">
+                    "Uwezo wa vijana wa Kiafrika si wa kesho — ni leo. Tunachohitaji ni nafasi, sauti na uamuzi wa kisiasa unaowajali."
+                </div>
+                <p>Kwa miaka mingi, jamii yetu imekuwa ikitazama vijana kama viongozi wa baadaye, lakini ukweli ni kwamba tayari wanaongoza katika ubunifu, biashara ndogondogo na harakati za kijamii. Tatizo kubwa linaloendelea ni ukosefu wa mifumo thabiti ya kuwaunga mkono kwa vitendo. Katika uhariri huu, tunatoa wito kwa serikali, sekta binafsi na asasi za kiraia kuweka mkazo katika ajenda ya vijana kama nguzo kuu ya maendeleo ya taifa.</p>
+                <p>Takwimu zinaonyesha kuwa zaidi ya asilimia 65 ya wakazi wa Afrika Mashariki ni vijana chini ya umri wa miaka 35. Hii si changamoto, bali ni fursa kubwa ya kuwajengea ujuzi, teknolojia na ujasiriamali. Hata hivyo, mazingira ya kufanyia kazi bado yanakabiliwa na vikwazo vya ukosefu wa mitaji, mafunzo ya kitaaluma yanayolingana na soko, na pia ubaguzi wa kisiasa unaowakandamiza wazo la ushiriki hai.</p>
+                <div class="highlight-quote">
+                    <i class="fas fa-quote-left quote-icon"></i> Tunasisitiza: Hakuna maendeleo endelevu bila kuwapa vijana nafasi za uongozi na maamuzi. Wahariri wanatoa wito wa kuundwa kwa tume maalum ya fursa za vijana katika ngazi zote.
+                </div>
+                <p>Zaidi ya hayo, mfumo wa elimu unahitaji mageuzi makubwa. Tunahitaji kufundisha ujuzi wa kufikiri kwa makini, teknolojia, na uraia hai. Mitaala yetu bado inazingatia zaidi nadharia kuliko vitendo, hivyo kuzalisha wahitimu wengi wasio na ujuzi wa soko. Katika uhariri huu, tunapendekeza kuanzishwa kwa mafunzo ya vitendo shuleni na vyuo, pamoja na kuweka mikopo ya heshima kwa wajasiriamali chipukizi.</p>
+            </div>
+        </div>
+
+        <!-- Sehemu ya maoni ya uhariri / wahariri wakuu -->
+        <div class="editor-notes">
+            <h3><i class="fas fa-pen-ruler"></i> Dira ya Uhariri</h3>
+            <p><strong>Msimamo wetu:</strong> Tunachukua msimamo thabiti kwamba ni wakati wa kubadilisha mbinu za jadi za uwekezaji na kuelekeza rasilimali katika mipango ya vijana. Tunashauri kuanzishwa kwa <strong>Mfuko wa Kitaifa wa Ubunifu na Ajira kwa Vijana</strong> unaosimamiwa kwa ushirikiano na wadau mbalimbali. Pia tunatoa wito kwa vyombo vya habari kuwaandaa vijana kama wachambuzi, waandishi na wahariri ili kuhakikisha sauti zao zinasikika katika mijadala muhimu.</p>
+            <p>Uhariri huu unatokana na tafiti, mahojiano na vikao vya wazi vilivyofanyika kwa mwezi mmoja. Tunaamini kwamba hatua za dharura zikichukuliwa sasa, taifa letu litavuna kipaji na nguvu kazi chenye tija kwa muongo mmoja ujao. Mabadiliko yanaanza na nia, lakini pia na utekelezaji wa makusudi.</p>
+            <div class="editor-signature">
+                <i class="fas fa-stamp"></i> Bodi ya Wahariri: Gazeti la "Sauti ya Watanzania"
+            </div>
+        </div>
+
+        <!-- Kifungu cha ziada kwa muktadha: wito wa kuchapisha maoni -->
+        <div style="background:#ffffff; border-radius: 20px; padding: 1.2rem 0 0.2rem 0; margin-top: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid #eef2f8; padding-top: 1rem;">
+                <div style="display: flex; gap: 12px;">
+                    <span style="font-size: 0.75rem; background: #eef2fa; padding: 0.2rem 0.8rem; border-radius: 40px;"><i class="far fa-comment-dots"></i> Majadiliano #VijanaMustakabali</span>
+                    <span style="font-size: 0.75rem; background: #eef2fa; padding: 0.2rem 0.8rem; border-radius: 40px;"><i class="fas fa-chart-line"></i> Sera mpya zinazohitajika</span>
+                </div>
+                <div class="editorial-tools">
+                    <div class="btn-outline"><i class="far fa-bookmark"></i> Hifadhi makala</div>
+                    <div class="btn-outline"><i class="fas fa-share-alt"></i> Shiriki wazo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer / taarifa za mwisho na mitandao -->
+    <div class="footer-note">
+        <div>© 2026 Sauti ya Watanzania | Haki zote zimehifadhiwa</div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div>Maoni ya wahariri hayaendani na ya kila mwandishi, lakini yanaakisi msimamo wa uhariri.</div>
+    </div>
+</div>
+<!-- mwisho wa container -->
+</body>
+</html>
